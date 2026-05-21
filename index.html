@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART PLANNER 2026</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<img src="https://cdn-icons-png.flaticon.com/512/3281/3281289.png"
+width="90"
+alt="planner">
+
+<h1>🚀 SMART PLANNER 2026</h1>
+
+<p>Умный планировщик задач с диаграммой Ганта</p>
+</header>
+
+<!-- Форма -->
+<section class="card">
+
+<h2 id="formTitle">➕ Добавить новую задачу</h2>
+
+<form class="task-form" id="taskForm">
+
+<input type="hidden" id="editTaskId">
+
+<input type="text"
+id="taskTitle"
+placeholder="Название задачи..."
+required>
+
+<input type="number"
+id="startDay"
+placeholder="Старт (1-30)"
+min="1"
+max="30"
+required>
+
+<input type="number"
+id="endDay"
+placeholder="Конец (1-30)"
+min="1"
+max="30"
+required>
+
+<select id="taskPriority">
+
+<option value="low">
+Низкий (Синий)
+</option>
+
+<option value="medium" selected>
+Средний (Зеленый)
+</option>
+
+<option value="high">
+Высокий (Оранжевый)
+</option>
+
+<option value="urgent">
+Срочно (Красный)
+</option>
+
+</select>
+
+<div class="btn-group">
+
+<button type="submit"
+id="submitBtn">
+
+Добавить
+
+</button>
+
+<button type="button"
+id="cancelEditBtn"
+class="cancel-btn"
+style="display:none;"
+onclick="resetForm()">
+
+Отмена
+
+</button>
+
+</div>
+
+</form>
+
+<hr>
+
+<ul class="task-list" id="taskList"></ul>
+
+</section>
+
+<!-- Диаграмма -->
+<section class="card">
+
+<h2>📊 Диаграмма Ганта</h2>
+
+<div class="gantt-container">
+
+<div class="gantt-chart">
+
+<div></div>
+
+<div class="gantt-header-cells"
+id="ganttHeader"></div>
+
+<div id="ganttRows"
+style="display: contents;"></div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Слайдер -->
+<section class="card slider-section">
+
+<h2>📈 Отчет выполнения целей</h2>
+
+<!-- Слайд 1 -->
+<div class="slide active" id="slide1">
+
+<h3>Общий прогресс месяца</h3>
+
+<div class="progress-circle"
+id="totalProgressCircle">
+
+0%
+
+</div>
+
+<p id="totalStatsText">
+0 из 0 задач выполнено
+</p>
+
+</div>
+
+<!-- Слайд 2 -->
+<div class="slide" id="slide2">
+
+<h3>Статистика по периодам</h3>
+
+<div class="periods">
+
+<div>
+
+<h4>1–15 числа</h4>
+
+<p id="firstHalfText">
+0 задач
+</p>
+
+</div>
+
+<div>
+
+<h4>16–30 числа</h4>
+
+<p id="secondHalfText">
+0 задач
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="slider-nav">
+
+<button class="nav-btn"
+onclick="changeSlide(-1)">
+
+◀ Назад
+
+</button>
+
+<button class="nav-btn"
+onclick="changeSlide(1)">
+
+Вперед ▶
+
+</button>
+
+</div>
+</section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
+
